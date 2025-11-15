@@ -1,0 +1,26 @@
+[Unit]
+Description=Proxx Minesweeper Server (fork-per-client)
+After=network.target leaderboardd.service
+Requires=leaderboardd.service
+
+[Service]
+Type=simple
+User=proxx
+Group=proxx
+ExecStart=/usr/local/sbin/mines_server
+Restart=always
+RestartSec=2s
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/proxx
+ReadOnlyPaths=/var/lib/proxx
+RuntimeDirectory=proxx
+StateDirectory=proxx
+
+[Install]
+WantedBy=multi-user.target
+
+

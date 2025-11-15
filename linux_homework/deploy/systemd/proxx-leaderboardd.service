@@ -1,0 +1,26 @@
+[Unit]
+Description=Proxx Leaderboard Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+User=proxx
+Group=proxx
+ExecStart=/usr/local/bin/leaderboardd
+Restart=always
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/proxx /run/proxx
+RuntimeDirectory=proxx
+RuntimeDirectoryMode=0755
+AmbientCapabilities=
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
+
+
